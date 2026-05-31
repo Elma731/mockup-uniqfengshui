@@ -1,0 +1,77 @@
+/* Cormorant Garamond — elegant high-contrast serif for all headings */
+/* Open Sans          — clean, legible sans for body copy & UI       */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Open+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand palette — deep forest green + warm gold */
+    --bg-primary:   #0d1f15;   /* deepest green, main page bg          */
+    --bg-surface:   #0f2318;   /* alternate section bg                  */
+    --bg-elevated:  #1a3523;   /* cards, elevated surfaces              */
+    --bg-card:      #1e3d28;   /* input fields, wizard cards            */
+    /* Borders */
+    --border-deep:  #243e2e;   /* subtlest border                       */
+    --border-mid:   #2f5240;   /* standard card borders                 */
+    --border-light: #3a5e48;   /* hover / focus borders                 */
+    /* Text hierarchy */
+    --text-primary:   #f0ebe4; /* warm cream                            */
+    --text-secondary: #90a898; /* muted sage-gray                       */
+    --text-muted:     #567060; /* very muted sage                       */
+    /* Gold accent — used sparingly */
+    --gold: #c8a96e;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Open Sans', system-ui, sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* Refined scrollbar — green-tinted */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2f5240; }
+
+  /* Selection colour */
+  ::selection {
+    background-color: rgba(200, 169, 110, 0.22);
+    color: #f0ebe4;
+  }
+}
+
+@layer utilities {
+  /* Subtle grain texture overlay */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+  }
+
+  .border-luxury { border-color: rgba(255, 255, 255, 0.07); }
+
+  /* Gold-to-cream gradient on headings */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #f0ebe4 0%, #c8a96e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

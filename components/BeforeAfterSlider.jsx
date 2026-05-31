@@ -3,6 +3,7 @@
 import { useRef, useState, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { MoveHorizontal } from 'lucide-react';
+import PatternOverlay from './PatternOverlay';
 
 const BEFORE_SRC = 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=85';
 const AFTER_SRC  = 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1400&q=85';
@@ -33,8 +34,9 @@ export default function BeforeAfterSlider() {
   }, [onMouseUp]);
 
   return (
-    <section className="bg-[#0d1f15] py-24 lg:py-32" id="transformation">
-      <div className="max-w-7xl mx-auto px-8 lg:px-16">
+    <section className="relative bg-[#0d1f15] py-24 lg:py-32" id="transformation">
+      <PatternOverlay />
+      <div className="relative z-10 max-w-7xl mx-auto px-8 lg:px-16">
 
         {/* Section header — simple two-column layout */}
         <motion.div

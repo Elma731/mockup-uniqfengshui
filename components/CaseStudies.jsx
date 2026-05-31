@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import PatternOverlay from './PatternOverlay';
 
 const PROJECTS = [
   {
@@ -86,8 +87,9 @@ function ProjectCard({ project, index }) {
 
 export default function CaseStudies() {
   return (
-    <section id="work" className="bg-[#0f2318] py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-8 lg:px-16">
+    <section id="work" className="relative bg-[#0f2318] py-24 lg:py-32">
+      <PatternOverlay />
+      <div className="relative z-10 max-w-7xl mx-auto px-8 lg:px-16">
 
         {/* Header */}
         <motion.div

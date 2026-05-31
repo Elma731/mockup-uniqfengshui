@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import PatternOverlay from './PatternOverlay';
 import {
   Home, Building2, Briefcase, Landmark,
   Layers, HardHat, Wrench, Sparkles,
@@ -98,8 +99,9 @@ export default function ConsultationWizard() {
     'w-full bg-transparent border border-[#2f5240] text-stone-100 px-4 py-3 text-[13px] placeholder:text-[#3a5e48] focus:outline-none focus:border-[#c8a96e]/50 transition-colors duration-200';
 
   return (
-    <section id="consultation" className="bg-[#0d1f15] py-24 lg:py-32">
-      <div className="max-w-4xl mx-auto px-8 lg:px-16">
+    <section id="consultation" className="relative bg-[#0d1f15] py-24 lg:py-32">
+      <PatternOverlay />
+      <div className="relative z-10 max-w-4xl mx-auto px-8 lg:px-16">
 
         {/* Header */}
         <motion.div
